@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Hello, world!</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="" />
+  <link rel="icon" href="favicon.png">
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.11.13/lib/p5.min.js"></script>
+</head>
+<body>
+  <h1>Sam's Website</h1>
+  <h3>Presented by Geico</h3>
+  <hr>
+  <script>
+    const canvasHeight = 400;
+    const canvasWidth = canvasHeight * 1.5;
+
+    function setup() {
+        createCanvas(canvasWidth, canvasHeight);
+    }
+
+    function draw() {
+        background(186, 228, 252);
+        drawSun();
+        drawHouse();
+        drawGrass();
+    }
+
+    function drawSun() {
+        fill("yellow");
+        circle(0, 0, canvasHeight)
+    }
+
+    function drawHouse() {
+        fill("purple");
+        rect(canvasHeight / 2, canvasHeight / 2, canvasHeight / 2, canvasHeight / 2,);
+        fill("blue");
+        triangle(canvasHeight / 2, canvasHeight / 2, canvasHeight, canvasHeight / 2, canvasWidth / 2, canvasHeight / 4);
+    }
+
+    function drawGrass() {
+        fill("green");
+        let grassHeight = canvasHeight / 10;
+        let grassWidth = canvasWidth / 10;
+
+        for (let tracker = 0; tracker < canvasWidth; tracker += grassWidth) {
+            triangle(
+                tracker,
+                canvasHeight,
+                tracker + grassWidth / 2,
+                canvasHeight - grassHeight,
+                tracker + grassWidth,
+                canvasHeight,
+            );
+        }
+    }
+  </script>
+</body>
+</html>
